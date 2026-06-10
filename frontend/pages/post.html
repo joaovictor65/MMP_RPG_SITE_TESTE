@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post — MMORPGBrasil</title>
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components/navbar.css">
+  <link rel="stylesheet" href="/assets/css/components/post-card.css">
+  <link rel="stylesheet" href="/assets/css/components/comment.css">
+  <link rel="stylesheet" href="/assets/css/pages/post.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="main-content">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="page-container">
+        <div id="post-main">
+          <div class="spinner"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="/assets/js/utils/storage.js"></script>
+  <script src="/assets/js/utils/helpers.js"></script>
+  <script src="/assets/js/config/api.js"></script>
+  <script src="/assets/js/services/authService.js"></script>
+  <script src="/assets/js/services/userService.js"></script>
+  <script src="/assets/js/services/postService.js"></script>
+  <script src="/assets/js/services/commentService.js"></script>
+  <script src="/assets/js/components/navbar.js"></script>
+  <script src="/assets/js/components/postCard.js"></script>
+  <script src="/assets/js/components/commentSection.js"></script>
+  <script src="/assets/js/pages/post.js"></script>
+</body>
+</html>

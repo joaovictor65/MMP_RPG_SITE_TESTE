@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criar Conta — MMORPGBrasil</title>
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/pages/auth.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+
+      <div class="auth-logo">
+        <span class="logo-icon">🛡️</span>
+        <h1>MMORPGBrasil</h1>
+      </div>
+
+      <h2 class="auth-title">Crie sua conta</h2>
+      <p class="auth-subtitle">Junte-se à maior comunidade de MMORPG do Brasil.</p>
+
+      <form class="auth-form" id="register-form">
+        <div class="form-group">
+          <label class="form-label" for="username">Nome de Aventureiro</label>
+          <input class="form-input" type="text" id="username" placeholder="SeuNick123"
+                 autocomplete="username" minlength="3" maxlength="20" required>
+          <span class="form-error" id="username-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">E-mail</label>
+          <input class="form-input" type="email" id="email" placeholder="seu@email.com"
+                 autocomplete="email" required>
+          <span class="form-error" id="email-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Senha</label>
+          <div class="password-toggle">
+            <input class="form-input" type="password" id="password" placeholder="Crie uma senha forte"
+                   autocomplete="new-password" required>
+            <button type="button" class="password-toggle-btn" id="toggle-password">👁️</button>
+          </div>
+          <!-- Live password rules -->
+          <div class="password-rules">
+            <span class="password-rule" id="rule-length" data-label="Mínimo 8 caracteres">○ Mínimo 8 caracteres</span>
+            <span class="password-rule" id="rule-upper"  data-label="1 letra maiúscula">○ 1 letra maiúscula</span>
+            <span class="password-rule" id="rule-number" data-label="1 número">○ 1 número</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="confirm-password">Confirmar Senha</label>
+          <input class="form-input" type="password" id="confirm-password" placeholder="Repita a senha"
+                 autocomplete="new-password" required>
+          <span class="form-error" id="confirm-error"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary auth-submit" id="register-btn">
+          🛡️ Criar Conta
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Já tem conta? <a href="/pages/login.html">Fazer login</a>
+      </div>
+      <div class="auth-footer" style="margin-top:8px;">
+        <a href="/index.html" style="color:var(--text-dim);">← Voltar ao início</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="/assets/js/utils/storage.js"></script>
+  <script src="/assets/js/utils/helpers.js"></script>
+  <script src="/assets/js/config/api.js"></script>
+  <script src="/assets/js/services/authService.js"></script>
+  <script src="/assets/js/pages/auth.js"></script>
+</body>
+</html>

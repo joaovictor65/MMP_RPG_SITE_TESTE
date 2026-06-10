@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fórum — MMORPGBrasil</title>
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components/navbar.css">
+  <link rel="stylesheet" href="/assets/css/components/post-card.css">
+  <link rel="stylesheet" href="/assets/css/pages/post.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="main-content">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="page-container">
+
+        <!-- Forum Header -->
+        <div class="forum-header">
+          <h1 class="forum-title" id="forum-heading">📜 Fórum Geral</h1>
+          <a href="#new-post-section" class="btn btn-gold btn-sm" id="toggle-new-post">+ Novo Post</a>
+        </div>
+
+        <!-- New Post Form -->
+        <section class="new-post-section" id="new-post-section" style="display:none;">
+          <div class="new-post-title">⚔️ Criar Novo Post</div>
+          <form id="new-post-form">
+            <div class="new-post-grid">
+              <div class="form-group new-post-full">
+                <label class="form-label">Título</label>
+                <input type="text" id="post-title" class="form-input" placeholder="Título do seu post..." required>
+              </div>
+              <div class="form-group new-post-full">
+                <label class="form-label">Conteúdo</label>
+                <textarea id="post-content" class="form-input" rows="6" placeholder="Escreva seu post aqui..." required></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Categoria</label>
+                <select id="post-category-select" class="form-input" required>
+                  <option value="">Carregando...</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Mídia (opcional)</label>
+                <div class="media-tabs">
+                  <button type="button" class="media-tab-btn" data-type="image">🖼️ Imagem/GIF</button>
+                  <button type="button" class="media-tab-btn" data-type="youtube">▶️ YouTube</button>
+                </div>
+                <div class="form-group" id="media-file-group" style="display:none;">
+                  <input type="file" id="post-media-file" class="form-input" accept="image/*,image/gif" style="padding:8px;">
+                </div>
+                <div class="form-group" id="media-yt-group" style="display:none;">
+                  <input type="url" id="post-yt-url" class="form-input" placeholder="https://youtube.com/watch?v=...">
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:var(--space-5);display:flex;gap:var(--space-3);">
+              <button type="submit" class="btn btn-primary">🚀 Publicar Post</button>
+              <button type="button" class="btn btn-ghost" onclick="document.getElementById('new-post-section').style.display='none'">Cancelar</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Posts List -->
+        <div id="posts-container">
+          <div class="spinner"></div>
+        </div>
+        <div id="pagination"></div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="/assets/js/utils/storage.js"></script>
+  <script src="/assets/js/utils/helpers.js"></script>
+  <script src="/assets/js/config/api.js"></script>
+  <script src="/assets/js/services/authService.js"></script>
+  <script src="/assets/js/services/userService.js"></script>
+  <script src="/assets/js/services/postService.js"></script>
+  <script src="/assets/js/components/navbar.js"></script>
+  <script src="/assets/js/components/postCard.js"></script>
+  <script src="/assets/js/pages/forum.js"></script>
+</body>
+</html>

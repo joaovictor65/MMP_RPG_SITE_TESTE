@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <rect width="100" height="100" fill="#12152A"/>
+  <circle cx="50" cy="38" r="18" fill="#2A2F5A"/>
+  <ellipse cx="50" cy="82" rx="28" ry="18" fill="#2A2F5A"/>
+  <circle cx="50" cy="38" r="14" fill="#6B3FCC" opacity="0.6"/>
+  <text x="50" y="46" text-anchor="middle" font-size="18" fill="#A78BFA" font-family="serif">⚔</text>
+</svg>
