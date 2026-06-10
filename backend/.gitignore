@@ -10,3 +10,4 @@ uploads/posts/*.webp
 src/database/*.db
 src/database/*.db-shm
 src/database/*.db-wal
+README2.md

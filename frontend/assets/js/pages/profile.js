@@ -5,7 +5,7 @@ const ProfilePage = {
   async init() {
     Navbar.init();
     this.username = Helpers.getQueryParam('username');
-    if (!this.username) { window.location.href = '/index.html'; return; }
+    if (!this.username) { window.location.href = Path.home(); return; }
     const me = Storage.getUser();
     this.isSelf = me?.username === this.username;
     await Promise.all([this.loadProfile(), this.loadUserPosts()]);
@@ -30,8 +30,10 @@ const ProfilePage = {
       <div class="profile-hero-top">
         <div class="profile-avatar-wrap">
           <img src="${Helpers.getAvatarUrl(user.avatar)}" class="profile-avatar" id="profile-avatar-img" alt="Avatar">
-          ${this.isSelf ? `<label class="profile-avatar-edit" for="avatar-input" title="Trocar foto">✏️</label>
-            <input type="file" id="avatar-input" accept="image/*" style="display:none">` : ''}
+          ${this.isSelf ? `
+            <label class="profile-avatar-edit" for="avatar-input" title="Trocar foto">✏️</label>
+            <input type="file" id="avatar-input" accept="image/*" style="display:none">
+          ` : ''}
         </div>
         <div class="profile-info">
           <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
@@ -60,13 +62,14 @@ const ProfilePage = {
 
     if (this.isSelf) {
       document.getElementById('edit-profile-toggle')?.addEventListener('click', () => {
-        const form = document.getElementById('profile-edit-form');
-        form?.classList.toggle('open');
+        document.getElementById('profile-edit-form')?.classList.toggle('open');
       });
+
       document.getElementById('avatar-input')?.addEventListener('change', async (e) => {
         const file = e.target.files[0];
         if (!file) return;
-        const fd = new FormData(); fd.append('avatar', file);
+        const fd = new FormData();
+        fd.append('avatar', file);
         try {
           const { user: updated } = await UserService.updateProfile(fd);
           Storage.setUser(updated);
@@ -79,17 +82,14 @@ const ProfilePage = {
   },
 
   async loadUserPosts(page = 1) {
-    const container = document.getElementById('user-posts-container');
+    const container  = document.getElementById('user-posts-container');
+    const pagination = document.getElementById('user-posts-pagination');
     if (!container) return;
     container.innerHTML = '<div class="spinner"></div>';
     try {
       const data = await UserService.getUserPosts(this.username, { page, limit: 10 });
       PostCard.renderList(data.rows, container);
-      PostCard.renderPagination(
-        document.getElementById('user-posts-pagination'),
-        data,
-        (p) => this.loadUserPosts(p)
-      );
+      PostCard.renderPagination(pagination, data, (p) => this.loadUserPosts(p));
     } catch {
       container.innerHTML = `<p style="color:var(--text-dim);font-size:0.875rem;">Erro ao carregar posts.</p>`;
     }
@@ -114,7 +114,7 @@ const ProfilePage = {
       </div>
       <div style="margin-top:16px;display:flex;gap:8px;">
         <button class="btn btn-primary btn-sm" id="save-profile-btn">💾 Salvar</button>
-        <button class="btn btn-ghost btn-sm" id="cancel-profile-btn">Cancelar</button>
+        <button class="btn btn-ghost   btn-sm" id="cancel-profile-btn">Cancelar</button>
       </div>
       <div class="divider"></div>
       <h3 style="margin-bottom:16px;">🔑 Alterar Senha</h3>
@@ -133,7 +133,9 @@ const ProfilePage = {
       </div>
     `;
 
-    document.getElementById('cancel-profile-btn')?.addEventListener('click', () => form.classList.remove('open'));
+    document.getElementById('cancel-profile-btn')?.addEventListener('click', () => {
+      form.classList.remove('open');
+    });
 
     document.getElementById('save-profile-btn')?.addEventListener('click', async () => {
       const fd = new FormData();

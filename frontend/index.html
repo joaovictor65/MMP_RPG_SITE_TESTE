@@ -4,76 +4,54 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MMORPGBrasil — Comunidade de MMO</title>
-  <meta name="description" content="A maior comunidade brasileira de MMORPG. Fóruns, guias, notícias e muito mais.">
-  <link rel="stylesheet" href="/assets/css/variables.css">
-  <link rel="stylesheet" href="/assets/css/base.css">
-  <link rel="stylesheet" href="/assets/css/components/navbar.css">
-  <link rel="stylesheet" href="/assets/css/components/post-card.css">
-  <link rel="stylesheet" href="/assets/css/pages/home.css">
+  <meta name="description" content="A maior comunidade brasileira de MMORPG.">
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components/navbar.css">
+  <link rel="stylesheet" href="assets/css/components/post-card.css">
+  <link rel="stylesheet" href="assets/css/pages/home.css">
 </head>
 <body>
   <div class="app-layout">
-    <!-- Sidebar -->
     <aside class="sidebar" id="sidebar"></aside>
     <div class="sidebar-overlay" id="sidebar-overlay"></div>
-
-    <!-- Main -->
     <div class="main-content">
       <header class="topbar" id="topbar"></header>
-
       <main class="page-container">
-        <!-- Hero -->
         <section class="home-header">
           <div class="home-eyebrow">✦ Bem-vindo à Guilda ✦</div>
           <h1 class="home-title">MMORPGBrasil</h1>
-          <p class="home-subtitle">
-            A comunidade brasileira de MMO. Compartilhe estratégias, builds, novidades e faça parte da guilda.
-          </p>
+          <p class="home-subtitle">A comunidade brasileira de MMO. Compartilhe estratégias, builds, novidades e faça parte da guilda.</p>
           <div class="home-cta-group">
-            <a href="/pages/forum.html" class="btn btn-primary btn-lg">📜 Explorar Fórum</a>
-            <a href="/pages/register.html" class="btn btn-ghost btn-lg" id="join-cta">⚔️ Entrar na Guilda</a>
+            <a href="pages/forum.html"    class="btn btn-primary btn-lg">📜 Explorar Fórum</a>
+            <a href="pages/register.html" class="btn btn-ghost   btn-lg" id="join-cta">⚔️ Entrar na Guilda</a>
           </div>
         </section>
 
-        <!-- Categories -->
         <section class="categories-section">
           <div class="section-title">Categorias</div>
-          <div class="categories-grid" id="categories-grid">
-            <div class="spinner"></div>
-          </div>
+          <div class="categories-grid" id="categories-grid"><div class="spinner"></div></div>
         </section>
 
-        <!-- Latest posts -->
         <section>
           <div class="section-title">Posts Recentes</div>
-          <div id="latest-posts">
-            <div class="spinner"></div>
-          </div>
+          <div id="latest-posts"><div class="spinner"></div></div>
           <div style="text-align:center;margin-top:var(--space-6);">
-            <a href="/pages/forum.html" class="btn btn-ghost">Ver todos os posts →</a>
+            <a href="pages/forum.html" class="btn btn-ghost">Ver todos os posts →</a>
           </div>
         </section>
       </main>
     </div>
   </div>
-
   <div id="toast-container"></div>
-
-  <!-- Scripts (order matters) -->
-  <script src="/assets/js/utils/storage.js"></script>
-  <script src="/assets/js/utils/helpers.js"></script>
-  <script src="/assets/js/config/api.js"></script>
-  <script src="/assets/js/services/authService.js"></script>
-  <script src="/assets/js/services/userService.js"></script>
-  <script src="/assets/js/services/postService.js"></script>
-  <script src="/assets/js/components/navbar.js"></script>
-  <script src="/assets/js/components/postCard.js"></script>
-  <script src="/assets/js/pages/home.js"></script>
-  <script>
-    // Hide register CTA if already logged in
-    if (Storage.isLoggedIn()) {
-      document.getElementById('join-cta').style.display = 'none';
-    }
-  </script>
+  <script src="assets/js/utils/storage.js"></script>
+  <script src="assets/js/utils/helpers.js"></script>
+  <script src="assets/js/config/api.js"></script>
+  <script src="assets/js/services/authService.js"></script>
+  <script src="assets/js/services/userService.js"></script>
+  <script src="assets/js/services/postService.js"></script>
+  <script src="assets/js/components/navbar.js"></script>
+  <script src="assets/js/components/postCard.js"></script>
+  <script src="assets/js/pages/home.js"></script>
 </body>
 </html>

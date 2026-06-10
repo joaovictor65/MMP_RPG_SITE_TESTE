@@ -5,7 +5,7 @@ const PostPage = {
   async init() {
     Navbar.init();
     this.postId = Helpers.getQueryParam('id');
-    if (!this.postId) { window.location.href = '/pages/forum.html'; return; }
+    if (!this.postId) { window.location.href = Path.forum(); return; }
     await this.loadPost();
   },
 
@@ -24,15 +24,15 @@ const PostPage = {
           <span class="empty-icon">⚔️</span>
           <h3>Post não encontrado</h3>
           <p>${Helpers.escapeHtml(e.message)}</p>
-          <a href="/pages/forum.html" class="btn btn-primary" style="margin-top:16px;">Voltar ao Fórum</a>
+          <a href="${Path.forum()}" class="btn btn-primary" style="margin-top:16px;">Voltar ao Fórum</a>
         </div>`;
     }
   },
 
   renderPost(post, liked) {
-    const user     = Storage.getUser();
-    const isOwner  = user && (user.id === post.user_id || user.role !== 'member');
-    const main     = document.getElementById('post-main');
+    const user    = Storage.getUser();
+    const isOwner = user && (user.id === post.user_id || user.role !== 'member');
+    const main    = document.getElementById('post-main');
 
     let mediaHTML = '';
     if (post.media_type === 'youtube' && post.youtube_id) {
@@ -50,24 +50,23 @@ const PostPage = {
     main.innerHTML = `
       <div class="post-detail-header">
         <div class="post-detail-breadcrumb">
-          <a href="/index.html">Início</a> /
-          <a href="/pages/forum.html">Fórum</a> /
-          <a href="/pages/forum.html?category=${post.category_slug}">${post.category_icon} ${Helpers.escapeHtml(post.category_name)}</a>
+          <a href="${Path.home()}">Início</a> /
+          <a href="${Path.forum()}">Fórum</a> /
+          <a href="${Path.forum(`category=${post.category_slug}`)}">${post.category_icon} ${Helpers.escapeHtml(post.category_name)}</a>
         </div>
+
         <div class="post-author-row">
-          <a href="/pages/profile.html?username=${Helpers.escapeHtml(post.username)}">
+          <a href="${Path.profile(post.username)}">
             <img src="${Helpers.getAvatarUrl(post.avatar)}" class="post-author-avatar" alt="${Helpers.escapeHtml(post.username)}">
           </a>
           <div>
-            <a class="post-author-name" href="/pages/profile.html?username=${Helpers.escapeHtml(post.username)}">
-              ${Helpers.escapeHtml(post.username)}
-            </a>
+            <a class="post-author-name" href="${Path.profile(post.username)}">${Helpers.escapeHtml(post.username)}</a>
             ${Helpers.roleBadge(post.user_role)}
             <div class="post-author-date">${Helpers.formatDate(post.created_at)}</div>
           </div>
           ${isOwner ? `
             <div style="margin-left:auto;display:flex;gap:8px;">
-              <button class="btn btn-ghost btn-sm" id="edit-post-btn">✏️ Editar</button>
+              <button class="btn btn-ghost btn-sm"  id="edit-post-btn">✏️ Editar</button>
               <button class="btn btn-danger btn-sm" id="delete-post-btn">🗑️ Excluir</button>
             </div>` : ''}
         </div>
@@ -93,24 +92,23 @@ const PostPage = {
       if (!Storage.isLoggedIn()) { Toast.show('Faça login para curtir.', 'info'); return; }
       try {
         const { liked: newLiked, like_count } = await PostService.toggleLike(this.postId);
-        const btn = document.getElementById('like-btn');
-        btn?.classList.toggle('liked', newLiked);
+        document.getElementById('like-btn')?.classList.toggle('liked', newLiked);
         const countEl = document.getElementById('like-count');
         if (countEl) countEl.textContent = like_count;
       } catch (e) { Toast.show(e.message, 'error'); }
     });
 
-    // Delete post
+    // Delete
     document.getElementById('delete-post-btn')?.addEventListener('click', async () => {
       if (!confirm('Tem certeza que deseja excluir este post? Esta ação não pode ser desfeita.')) return;
       try {
         await PostService.delete(this.postId);
         Toast.show('Post excluído.', 'info');
-        setTimeout(() => { window.location.href = '/pages/forum.html'; }, 1200);
+        setTimeout(() => { window.location.href = Path.forum(); }, 1200);
       } catch (e) { Toast.show(e.message, 'error'); }
     });
 
-    // Edit post (inline toggle)
+    // Edit (inline)
     document.getElementById('edit-post-btn')?.addEventListener('click', () => {
       const titleEl   = main.querySelector('.post-detail-title');
       const contentEl = main.querySelector('.post-detail-content');
@@ -118,7 +116,7 @@ const PostPage = {
       if (!editing) {
         const origTitle   = titleEl.textContent;
         const origContent = contentEl.textContent;
-        titleEl.innerHTML = `<input class="form-input" id="edit-title" value="${Helpers.escapeHtml(origTitle)}" style="width:100%;font-size:1rem;">`;
+        titleEl.innerHTML   = `<input class="form-input" id="edit-title"   value="${Helpers.escapeHtml(origTitle)}"   style="width:100%;font-size:1rem;">`;
         contentEl.innerHTML = `<textarea class="form-input" id="edit-content" style="width:100%;min-height:180px">${Helpers.escapeHtml(origContent)}</textarea>`;
         titleEl.dataset.editing = 'true';
         document.getElementById('edit-post-btn').textContent = '💾 Salvar';

@@ -21,12 +21,13 @@ const ForumPage = {
     try {
       const { categories } = await UserService.getCategories();
       this.categories = categories;
+
       const sel = document.getElementById('post-category-select');
       if (sel) {
         sel.innerHTML = `<option value="">Selecione uma categoria</option>` +
           categories.map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
       }
-      // Forum title
+
       const heading = document.getElementById('forum-heading');
       if (heading && this.category) {
         const cat = categories.find(c => c.slug === this.category);
@@ -67,7 +68,9 @@ const ForumPage = {
         this.page = 1;
         this.loadPosts();
         const url = new URL(window.location);
-        this.category ? url.searchParams.set('category', this.category) : url.searchParams.delete('category');
+        this.category
+          ? url.searchParams.set('category', this.category)
+          : url.searchParams.delete('category');
         history.replaceState({}, '', url);
         Navbar.setActivePage();
       });
@@ -80,7 +83,7 @@ const ForumPage = {
     const toggle  = document.getElementById('toggle-new-post');
 
     if (!Storage.isLoggedIn()) {
-      if (toggle) { toggle.textContent = 'Entrar para postar'; toggle.href = '/pages/login.html'; }
+      if (toggle) { toggle.textContent = 'Entrar para postar'; toggle.href = Path.login(); }
       if (section) section.style.display = 'none';
       return;
     }
@@ -88,6 +91,7 @@ const ForumPage = {
     toggle?.addEventListener('click', (e) => {
       e.preventDefault();
       section.style.display = section.style.display === 'none' ? 'block' : 'none';
+      if (section.style.display === 'block') section.scrollIntoView({ behavior: 'smooth' });
     });
 
     // Media type tabs
@@ -109,17 +113,16 @@ const ForumPage = {
       const submitBtn = form.querySelector('[type="submit"]');
       submitBtn.disabled = true;
       submitBtn.textContent = 'Publicando…';
-
       try {
         const formData = new FormData();
         formData.append('title',       document.getElementById('post-title').value.trim());
         formData.append('content',     document.getElementById('post-content').value.trim());
         formData.append('category_id', document.getElementById('post-category-select').value);
 
-        const ytUrl    = document.getElementById('post-yt-url')?.value.trim();
+        const ytUrl     = document.getElementById('post-yt-url')?.value.trim();
         const fileInput = document.getElementById('post-media-file');
-        if (ytUrl)                          formData.append('youtube_url', ytUrl);
-        else if (fileInput?.files?.length)  formData.append('media', fileInput.files[0]);
+        if (ytUrl)                         formData.append('youtube_url', ytUrl);
+        else if (fileInput?.files?.length) formData.append('media', fileInput.files[0]);
 
         await PostService.create(formData);
         Toast.show('Post publicado com sucesso! 🎉', 'success');

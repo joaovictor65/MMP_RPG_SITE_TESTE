@@ -1,6 +1,11 @@
 const HomePage = {
   async init() {
     Navbar.init();
+    // Esconde botão de criar conta se já logado
+    if (Storage.isLoggedIn()) {
+      const cta = document.getElementById('join-cta');
+      if (cta) cta.style.display = 'none';
+    }
     await Promise.all([this.loadCategories(), this.loadLatestPosts()]);
   },
 
@@ -10,7 +15,7 @@ const HomePage = {
     try {
       const { categories } = await UserService.getCategories();
       grid.innerHTML = categories.map(c => `
-        <a href="/pages/forum.html?category=${c.slug}" class="category-card">
+        <a href="${Path.forum(`category=${c.slug}`)}" class="category-card">
           <span class="category-icon">${c.icon}</span>
           <div class="category-name">${Helpers.escapeHtml(c.name)}</div>
           <div class="category-desc">${Helpers.escapeHtml(c.description)}</div>

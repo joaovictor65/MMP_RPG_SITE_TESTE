@@ -21,7 +21,7 @@ const AuthService = {
 
   logout() {
     Storage.clearAuth();
-    window.location.href = '/index.html';
+    window.location.href = Path.home();
   },
 };
 

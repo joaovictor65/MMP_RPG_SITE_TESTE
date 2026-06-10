@@ -1,23 +1,21 @@
 const CommentSection = {
   postId: null,
 
-  init(postId) {
-    this.postId = postId;
-  },
+  init(postId) { this.postId = postId; },
 
   renderComment(c, isReply = false) {
-    const user     = Storage.getUser();
-    const canEdit  = user && (user.id === c.user_id || user.role !== 'member');
+    const user    = Storage.getUser();
+    const canEdit = user && (user.id === c.user_id || user.role !== 'member');
     return `
       <div class="comment-item ${isReply ? 'reply' : ''}" data-id="${c.id}">
         <div class="comment-avatar">
-          <img src="${Helpers.getAvatarUrl(c.avatar)}" alt="${Helpers.escapeHtml(c.username)}" loading="lazy">
+          <a href="${Path.profile(c.username)}">
+            <img src="${Helpers.getAvatarUrl(c.avatar)}" alt="${Helpers.escapeHtml(c.username)}" loading="lazy">
+          </a>
         </div>
         <div class="comment-body">
           <div class="comment-header">
-            <a class="comment-username" href="/pages/profile.html?username=${Helpers.escapeHtml(c.username)}">
-              ${Helpers.escapeHtml(c.username)}
-            </a>
+            <a class="comment-username" href="${Path.profile(c.username)}">${Helpers.escapeHtml(c.username)}</a>
             ${Helpers.roleBadge(c.user_role)}
             <span class="comment-date">${Helpers.formatDate(c.created_at)}</span>
           </div>
@@ -25,8 +23,8 @@ const CommentSection = {
           <div class="comment-actions">
             ${user && !isReply ? `<button class="comment-action-btn reply-btn" data-id="${c.id}">↩ Responder</button>` : ''}
             ${canEdit ? `
-              <button class="comment-action-btn edit-btn" data-id="${c.id}">✏️ Editar</button>
-              <button class="comment-action-btn delete delete-btn" data-id="${c.id}">🗑️ Excluir</button>
+              <button class="comment-action-btn edit-btn"           data-id="${c.id}">✏️ Editar</button>
+              <button class="comment-action-btn delete delete-btn"  data-id="${c.id}">🗑️ Excluir</button>
             ` : ''}
           </div>
           <div class="reply-form-inline" id="reply-form-${c.id}" style="display:none;margin-top:var(--space-3);"></div>
@@ -44,7 +42,7 @@ const CommentSection = {
     if (!user) {
       return `<div class="comment-form" style="justify-content:center;">
         <p style="color:var(--text-muted);font-size:0.875rem;">
-          <a href="/pages/login.html">Faça login</a> para comentar.
+          <a href="${Path.login()}">Faça login</a> para comentar.
         </p>
       </div>`;
     }
@@ -67,10 +65,9 @@ const CommentSection = {
       </div>`;
   },
 
-  mount(comments, container) {
-    const section = document.getElementById(container);
+  mount(comments, containerId) {
+    const section = document.getElementById(containerId);
     if (!section) return;
-
     section.innerHTML = `
       <div class="comments-section">
         <div class="comments-header">
@@ -89,12 +86,11 @@ const CommentSection = {
         </div>
       </div>
     `;
-
     this.bindEvents();
   },
 
   bindEvents() {
-    // Main comment submit
+    // Submit comment
     document.getElementById('submit-comment')?.addEventListener('click', async () => {
       const textarea = document.getElementById('comment-content');
       const content  = textarea?.value.trim();
@@ -110,12 +106,12 @@ const CommentSection = {
     document.querySelectorAll('.reply-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.id;
-        document.querySelectorAll('.reply-form-inline').forEach(f => { f.style.display='none'; f.innerHTML=''; });
+        document.querySelectorAll('.reply-form-inline').forEach(f => { f.style.display = 'none'; f.innerHTML = ''; });
         const container = document.getElementById(`reply-form-${id}`);
         container.style.display = 'block';
         container.innerHTML = this.renderForm(true);
         document.getElementById('cancel-reply')?.addEventListener('click', () => {
-          container.style.display='none'; container.innerHTML='';
+          container.style.display = 'none'; container.innerHTML = '';
         });
         document.getElementById('submit-reply')?.addEventListener('click', async () => {
           const content = document.getElementById('reply-content')?.value.trim();
@@ -150,7 +146,7 @@ const CommentSection = {
           <textarea class="form-input" id="edit-textarea-${id}" style="width:100%">${Helpers.escapeHtml(content)}</textarea>
           <div style="display:flex;gap:8px;margin-top:8px;">
             <button class="btn btn-primary btn-sm" id="save-edit-${id}">Salvar</button>
-            <button class="btn btn-ghost btn-sm" id="cancel-edit-${id}">Cancelar</button>
+            <button class="btn btn-ghost   btn-sm" id="cancel-edit-${id}">Cancelar</button>
           </div>`;
         document.getElementById(`cancel-edit-${id}`)?.addEventListener('click', () => this.reload());
         document.getElementById(`save-edit-${id}`)?.addEventListener('click', async () => {

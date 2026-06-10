@@ -4,29 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Entrar — MMORPGBrasil</title>
-  <link rel="stylesheet" href="/assets/css/variables.css">
-  <link rel="stylesheet" href="/assets/css/base.css">
-  <link rel="stylesheet" href="/assets/css/pages/auth.css">
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/pages/auth.css">
 </head>
 <body>
   <div class="auth-page">
     <div class="auth-card">
-
       <div class="auth-logo">
         <span class="logo-icon">⚔️</span>
         <h1>MMORPGBrasil</h1>
       </div>
-
       <h2 class="auth-title">Bem-vindo de volta!</h2>
-      <p class="auth-subtitle">Faça login para acessar sua conta e continuar na aventura.</p>
-
+      <p class="auth-subtitle">Faça login para continuar na aventura.</p>
       <form class="auth-form" id="login-form">
         <div class="form-group">
           <label class="form-label" for="email">E-mail</label>
           <input class="form-input" type="email" id="email" placeholder="seu@email.com" autocomplete="email" required>
           <span class="form-error" id="email-error"></span>
         </div>
-
         <div class="form-group">
           <label class="form-label" for="password">Senha</label>
           <div class="password-toggle">
@@ -35,27 +31,17 @@
           </div>
           <span class="form-error" id="password-error"></span>
         </div>
-
-        <button type="submit" class="btn btn-primary auth-submit" id="login-btn">
-          ⚔️ Entrar
-        </button>
+        <button type="submit" class="btn btn-primary auth-submit" id="login-btn">⚔️ Entrar</button>
       </form>
-
-      <div class="auth-footer">
-        Não tem conta? <a href="/pages/register.html">Criar conta grátis</a>
-      </div>
-      <div class="auth-footer" style="margin-top:8px;">
-        <a href="/index.html" style="color:var(--text-dim);">← Voltar ao início</a>
-      </div>
+      <div class="auth-footer">Não tem conta? <a href="register.html">Criar conta grátis</a></div>
+      <div class="auth-footer" style="margin-top:8px;"><a href="../index.html" style="color:var(--text-dim);">← Voltar ao início</a></div>
     </div>
   </div>
-
   <div id="toast-container"></div>
-
-  <script src="/assets/js/utils/storage.js"></script>
-  <script src="/assets/js/utils/helpers.js"></script>
-  <script src="/assets/js/config/api.js"></script>
-  <script src="/assets/js/services/authService.js"></script>
-  <script src="/assets/js/pages/auth.js"></script>
+  <script src="../assets/js/utils/storage.js"></script>
+  <script src="../assets/js/utils/helpers.js"></script>
+  <script src="../assets/js/config/api.js"></script>
+  <script src="../assets/js/services/authService.js"></script>
+  <script src="../assets/js/pages/auth.js"></script>
 </body>
 </html>

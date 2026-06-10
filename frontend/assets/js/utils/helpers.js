@@ -1,3 +1,18 @@
+// ── Path resolver — funciona de qualquer pasta ─────────────────────────────
+const Path = (() => {
+  const inPages = window.location.pathname.includes('/pages/');
+  const pre  = inPages ? '' : 'pages/';   // prefixo para /pages/*
+  const root = inPages ? '../' : '';      // prefixo para index.html
+  return {
+    home:     ()   => `${root}index.html`,
+    forum:    (q)  => `${pre}forum.html${q ? '?' + q : ''}`,
+    post:     (id) => `${pre}post.html?id=${id}`,
+    profile:  (u)  => `${pre}profile.html?username=${encodeURIComponent(u)}`,
+    login:    ()   => `${pre}login.html`,
+    register: ()   => `${pre}register.html`,
+  };
+})();
+
 // ── Toast notifications ────────────────────────────────────────────────────
 const Toast = {
   show(message, type = 'info') {
@@ -21,11 +36,11 @@ const Helpers = {
     const d = new Date(dateStr);
     const now = new Date();
     const diff = (now - d) / 1000;
-    if (diff < 60)      return 'agora mesmo';
-    if (diff < 3600)    return `${Math.floor(diff/60)}min atrás`;
-    if (diff < 86400)   return `${Math.floor(diff/3600)}h atrás`;
-    if (diff < 604800)  return `${Math.floor(diff/86400)}d atrás`;
-    return d.toLocaleDateString('pt-BR', { day:'2-digit', month:'short', year:'numeric' });
+    if (diff < 60)     return 'agora mesmo';
+    if (diff < 3600)   return `${Math.floor(diff / 60)}min atrás`;
+    if (diff < 86400)  return `${Math.floor(diff / 3600)}h atrás`;
+    if (diff < 604800) return `${Math.floor(diff / 86400)}d atrás`;
+    return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
   },
 
   escapeHtml(str) {
@@ -35,7 +50,7 @@ const Helpers = {
   },
 
   getAvatarUrl(path) {
-    if (!path) return '/assets/images/default-avatar.svg';
+    if (!path) return Path.root + 'assets/images/default-avatar.svg';
     if (path.startsWith('http')) return path;
     return `http://localhost:3000${path}`;
   },
@@ -63,5 +78,6 @@ const Helpers = {
   },
 };
 
+window.Path    = Path;
 window.Toast   = Toast;
 window.Helpers = Helpers;
