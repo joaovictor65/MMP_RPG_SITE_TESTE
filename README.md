@@ -99,18 +99,18 @@ MMORPGBrasil/
 |---|---|---|
 | GET  | `/api/users/:username` | Perfil público |
 | GET  | `/api/users/:username/posts` | Posts do usuário |
-| PUT  | `/api/users/profile` 🔒 | Atualizar perfil + avatar |
-| PUT  | `/api/users/password` 🔒 | Alterar senha |
+| PUT  | `/api/users/profile`  | Atualizar perfil + avatar |
+| PUT  | `/api/users/password`  | Alterar senha |
 
 ### Posts
 | Método | Rota | Descrição |
 |---|---|---|
 | GET    | `/api/posts` | Listar posts (filtros: `category`, `search`, `page`) |
 | GET    | `/api/posts/:id` | Post + comentários |
-| POST   | `/api/posts` 🔒 | Criar post (multipart/form-data) |
-| PUT    | `/api/posts/:id` 🔒 | Editar post |
-| DELETE | `/api/posts/:id` 🔒 | Excluir post |
-| POST   | `/api/posts/:id/like` 🔒 | Toggle curtida |
+| POST   | `/api/posts`  | Criar post (multipart/form-data) |
+| PUT    | `/api/posts/:id`  | Editar post |
+| DELETE | `/api/posts/:id`  | Excluir post |
+| POST   | `/api/posts/:id/like`  | Toggle curtida |
 
 ### Comments
 | Método | Rota | Descrição |
